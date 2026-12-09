@@ -385,8 +385,9 @@ struct CurrentMasterPaymentTests {
     func accountingPaymentItemName() throws {
         let accounting = try #require(qcm.getServiceItem(type: "Accounting"))
         let start = TemplateVariableConcept.accountingStart.placeholder()
-        #expect(accounting.paymentItemName(for: CurrentMaster.tax) == "稅務申報服務\(start)")
-        #expect(accounting.paymentItemName(for: CurrentMaster.standard) == "帳務整理作業\(start)")
+        let branch = TemplateVariableConcept.branchCount.placeholder(variant: "paren")
+        #expect(accounting.paymentItemName(for: CurrentMaster.tax) == "稅務申報服務\(start)\(branch)")
+        #expect(accounting.paymentItemName(for: CurrentMaster.standard) == "帳務整理作業\(start)\(branch)")
         // 酬金與服務名稱分開：服務範圍標題照舊帶「作業」。
         #expect(accounting.displayName(for: CurrentMaster.tax) == "稅務申報服務作業")
     }

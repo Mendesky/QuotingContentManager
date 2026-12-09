@@ -59,6 +59,12 @@ public enum TemplateVariableConcept: String, CaseIterable, Sendable, Codable {
     /// 產業創新條例 23-3 申報卡的「未分配盈餘年度」，民國年含「年」字（例：「115年」）。
     /// 值由 OC 依該 bundle 的產創 23-3 卡上使用者選的年度供給（不是服務起始日推得的）。
     case industrialInnovationUndistributedEarningsYear = "IndustrialInnovationUndistributedEarningsYear"
+    /// 分支機構家數（記帳家族卡的分支機構費）。值由 OC 依案件層級家數供給：
+    /// 無括號 `3`；`paren` 變體 `(含 3 家分支機構)`。分支機構費不適用（管理帳、公司非已設立）→ 兩者皆空字串；
+    /// 適用但 0 家 → 無括號 `0`、`paren` 空字串（整段不顯示）。記帳卡預設酬金名稱引用 `paren` 版。
+    case branchCount = "BranchCount"
+    /// 分支機構單價（該記帳卡的分支機構單價 config）。不適用、或 config 缺 → 空字串。供客服自行引用，不進預設酬金名稱。
+    case branchUnitPrice = "BranchUnitPrice"
 
     /// 值在哪個層級變動（內容語意）。
     public enum Scope: String, Sendable, Codable {
@@ -88,7 +94,8 @@ public enum TemplateVariableConcept: String, CaseIterable, Sendable, Codable {
              .cashierPeriod, .cashierBilling,
              .payrollSupportPeriod, .payrollSupportBilling,
              .provisionalIncomeTaxAuditStartYear,
-             .industrialInnovationUndistributedEarningsYear:
+             .industrialInnovationUndistributedEarningsYear,
+             .branchCount, .branchUnitPrice:
             return .bundle
         }
     }
