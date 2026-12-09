@@ -7,6 +7,8 @@
 /// 範例：
 /// - `"%FinancialComplianceAuditStartYear%{name}"` 展開後 `民國115年財務報表查核簽證`
 /// - `"{name} %AccountingStart%"` 展開後 `會計帳務處理作業 (115年6月開始)`
+/// - `"{name}%AccountingStart%%BranchCount|paren%"` 展開後 `帳務整理作業(115年6月開始)(含 2 家分支機構)`；
+///   值為空字串時整段消失（0 家、管理帳、公司非已設立）：`帳務整理作業(115年6月開始)`
 /// - `"{name}%PaidInCapital|exact%%CompanyRegistrationRegion%(不含動資查核)%CompanyRegistrationShareholder%"`
 ///   展開後 `工商登記處理作業(資本額1萬元)(雙北地區)(不含動資查核)(股東1人)`
 public struct PaymentItemNameFormat: Codable, Sendable, Equatable {
