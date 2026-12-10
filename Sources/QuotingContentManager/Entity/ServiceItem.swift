@@ -153,7 +153,7 @@ public struct ServiceItem: Codable, Sendable {
                 // 不刪，只是這個 format 不再引用它。
                 // 稅務帳的酬金列寫「稅務申報服務(…開始)」，不帶「作業」——和稅務帳的服務名稱
                 // （taxAccountName「稅務申報服務作業」）不同字，所以另給一份稅務帳 template。
-                // 2026-12-09：開始時間後接「(含 n 家分支機構)」（`BranchCount` 的 paren 變體）。
+                // 2026-12-09：開始時間後接「(含n家分支機構)」（`BranchCount` 的 paren 變體）。
                 // 管理帳也走 `template`，值由 OC 供空字串（分支機構費不適用）；0 家同樣是空字串，整段不顯示。
                 paymentItemNameFormat: PaymentItemNameFormat(
                     template: "{name}\(TemplateVariableConcept.accountingStart.placeholder())\(TemplateVariableConcept.branchCount.placeholder(variant: "paren"))",
