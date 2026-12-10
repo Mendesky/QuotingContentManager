@@ -59,6 +59,18 @@ struct TemplateVariableConceptTests {
         #expect(TemplateVariableConcept.industrialInnovationUndistributedEarningsYear.placeholder() == "%IndustrialInnovationUndistributedEarningsYear%")
     }
 
+    /// 分支機構家數／單價 concept（2026-12-09）：bundle 級；帶括號版是 `BranchCount` 的 paren 變體。
+    @Test("branchCount、branchUnitPrice 已登記且為 bundle 級")
+    func branchFeeConceptsAreRegisteredBundleConcepts() {
+        #expect(TemplateVariableConcept.branchCount.rawValue == "BranchCount")
+        #expect(TemplateVariableConcept.branchCount.scope == .bundle)
+        #expect(TemplateVariableConcept.branchCount.placeholder() == "%BranchCount%")
+        #expect(TemplateVariableConcept.branchCount.placeholder(variant: "paren") == "%BranchCount|paren%")
+        #expect(TemplateVariableConcept.branchUnitPrice.rawValue == "BranchUnitPrice")
+        #expect(TemplateVariableConcept.branchUnitPrice.scope == .bundle)
+        #expect(TemplateVariableConcept.branchUnitPrice.placeholder() == "%BranchUnitPrice%")
+    }
+
     /// 記帳結束服務時間 concept：bundle 級，與 accountingStart 成對（值由 OpportunityContext 依記帳卡 endDate 算出）。
     @Test("accountingEnd 已登記且為 bundle 級")
     func accountingEndIsRegisteredBundleConcept() {
